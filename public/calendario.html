@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Clases - Autoescuela Eldorado</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+    
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="d-flex flex-column p-3 sidebar" style="width: 280px;">
+        <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <span class="fs-4"><i class="fas fa-steering-wheel"></i> Eldorado</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="alumnos.html" class="nav-link"><i class="fas fa-users"></i> Alumnos</a></li>
+            <li><a href="flota.html" class="nav-link"><i class="fas fa-car"></i> Flota</a></li>
+            <li><a href="calendario.html" class="nav-link active"><i class="fas fa-calendar-alt"></i> Calendario</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-money-bill-wave"></i> Finanzas</a></li>
+            <li class="mt-4 border-top pt-3">
+    		<a href="#" id="btn-logout" class="nav-link text-danger">
+                  <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+	    </li>
+        </ul>
+    </div>
+
+    <div class="container-fluid p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>📅 Agenda de Clases Prácticas</h2>
+            <button class="btn btn-success" onclick="alert('Aquí abrirías el modal de nueva reserva')">
+                <i class="fas fa-plus"></i> Nueva Reserva
+            </button>
+        </div>
+
+        <div id='calendar'></div>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'timeGridWeek', // Vista semanal por defecto
+            locale: 'es', // Idioma español
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay' // Botones de vistas
+            },
+            slotMinTime: "08:00:00", // Hora de inicio (8 AM)
+            slotMaxTime: "20:00:00", // Hora de fin (8 PM)
+            allDaySlot: false, // Ocultar la fila de "todo el día"
+            
+            // --- DATOS DE PRUEBA (Eventos) ---
+            events: [
+                {
+                    title: '🚗 Juan Pérez (Fiat Cronos)',
+                    start: '2025-11-24T10:00:00',
+                    end: '2025-11-24T11:00:00',
+                    color: '#3498db', // Azul para Autos
+                    classNames: ['evento-auto']
+                },
+                {
+                    title: '🚜 María Gomez (Tractor)',
+                    start: '2025-11-25T14:00:00',
+                    end: '2025-11-25T16:00:00',
+                    color: '#27ae60', // Verde para Agrícola
+                    classNames: ['evento-agro']
+                },
+                {
+                    title: '🚗 Pedro Lopez (Fiat Cronos)',
+                    start: '2025-11-26T09:00:00',
+                    end: '2025-11-26T10:00:00',
+                    color: '#3498db'
+                }
+            ],
+
+            // Acción al hacer clic en un evento
+            eventClick: function(info) {
+                alert('Clase seleccionada: ' + info.event.title + '\nHora: ' + info.event.start.toLocaleTimeString());
+            }
+        });
+
+        calendar.render();
+    });
+</script>
+<script>
+    // Lógica para Cerrar Sesión
+    document.getElementById('btn-logout').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('usuario_rol');
+        localStorage.removeItem('usuario_nombre');
+        window.location.href = 'login.html';
+    });
+    
+    // (Opcional) Protección: Si no hay usuario logueado, mandar al login
+    if (!localStorage.getItem('usuario_rol')) {
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

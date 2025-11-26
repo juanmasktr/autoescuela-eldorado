@@ -1,0 +1,90 @@
+/* --- ESTILOS GENERALES --- */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+    min-height: 100vh;
+    background: #2c3e50;
+    color: white;
+}
+
+.nav-link {
+    color: rgba(255,255,255,.8);
+    margin-bottom: 10px;
+}
+
+.nav-link:hover {
+    color: white;
+    background: rgba(255,255,255,.1);
+    border-radius: 5px;
+}
+
+.nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.nav-link i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- ESTILOS ESPECÍFICOS DE ALUMNOS --- */
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #555;
+}
+
+/* --- ESTILOS ESPECÍFICOS DE FLOTA (VEHÍCULOS) --- */
+.vehicle-card {
+    transition: all 0.3s;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.vehicle-icon {
+    font-size: 3rem;
+    color: #6c757d;
+    margin-bottom: 15px;
+}
+
+.vehicle-agricola .vehicle-icon { color: #27ae60; }
+.vehicle-auto .vehicle-icon { color: #3498db; }
+
+.badge-itv-ok { background-color: #d1e7dd; color: #0f5132; }
+.badge-itv-warn { background-color: #fff3cd; color: #664d03; }
+
+/* --- CALENDARIO --- */
+#calendar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* --- BLOQUEO DE EXTENSIONES MOLESTAS (IDM, ETC) --- */
+[id^="IDM"], [class^="idm"], .fa-download {
+    display: none !important;
+}

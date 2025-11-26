@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Alumnos - Autoescuela Eldorado</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div class="d-flex">
+    
+    <div class="d-flex flex-column p-3 sidebar" style="width: 280px;">
+        <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <span class="fs-4"><i class="fas fa-steering-wheel"></i> Eldorado</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="alumnos.html" class="nav-link active"><i class="fas fa-users"></i> Alumnos</a></li>
+            <li><a href="flota.html" class="nav-link"><i class="fas fa-car"></i> Flota</a></li>
+            <li><a href="calendario.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendario</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-money-bill-wave"></i> Finanzas</a></li>
+            <li class="mt-4 border-top pt-3">
+    		<a href="#" id="btn-logout" class="nav-link text-danger">
+                  <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+	   </li>
+        </ul>
+    </div>
+
+    <div class="container-fluid p-4">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>🎓 Gestión de Alumnos</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalNuevoAlumno">
+                <i class="fas fa-user-plus"></i> Nuevo Alumno
+            </button>
+        </div>
+
+        <div class="card mb-4 border-0 shadow-sm">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" id="buscador" class="form-control" placeholder="🔍 Buscar por nombre o DNI...">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="filtroPermiso" class="form-select">
+                            <option value="">Todos los Permisos</option>
+                            <option value="auto">Auto (Clase B)</option>
+                            <option value="agrícola">Maquinaria Agrícola</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Alumno</th>
+                            <th>DNI</th>
+                            <th>Permiso</th>
+                            <th>Progreso</th>
+                            <th>Estado Pago</th>
+                            <th class="text-end pe-4">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-alumnos">
+                        
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar me-3">JP</div>
+                                    <div>
+                                        <div class="fw-bold">Juan Pérez</div>
+                                        <div class="text-muted small">juan@email.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>12.345.678</td>
+                            <td><span class="badge bg-primary">Auto (B)</span></td>
+                            <td>
+                                <div class="small mb-1">Teoría: 80%</div>
+                                <div class="progress" style="height: 5px; width: 100px;">
+                                    <div class="progress-bar bg-success" style="width: 80%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-success rounded-pill">Al Día</span></td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-outline-secondary" 
+                                        data-bs-toggle="modal" data-bs-target="#modalVerAlumno"
+                                        onclick="cargarVer('Juan Pérez', '12.345.678', 'juan@email.com', 'Auto (B)', 'JP', 'Al Día', '80%')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary" 
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarAlumno"
+                                        onclick="cargarEditar('Juan Pérez', '12.345.678', 'juan@email.com', 'B')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar me-3 bg-warning text-white">MG</div>
+                                    <div>
+                                        <div class="fw-bold">María González</div>
+                                        <div class="text-muted small">maria@email.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>98.765.432</td>
+                            <td><span class="badge bg-success">Agrícola</span></td>
+                            <td>
+                                <div class="small mb-1">Teoría: 20%</div>
+                                <div class="progress" style="height: 5px; width: 100px;">
+                                    <div class="progress-bar bg-warning" style="width: 20%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-danger rounded-pill">Pendiente</span></td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-outline-secondary" 
+                                        data-bs-toggle="modal" data-bs-target="#modalVerAlumno"
+                                        onclick="cargarVer('María González', '98.765.432', 'maria@email.com', 'Agrícola', 'MG', 'Pendiente', '20%')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary" 
+                                        data-bs-toggle="modal" data-bs-target="#modalEditarAlumno"
+                                        onclick="cargarEditar('María González', '98.765.432', 'maria@email.com', 'Agro')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="modalNuevoAlumno" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Registrar Nuevo Alumno</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">DNI</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo Licencia</label>
+                            <select class="form-select">
+                                <option>Automóvil (B)</option>
+                                <option>Maquinaria Agrícola</option>
+                                <option>Moto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="alert('¡Alumno Guardado!')">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditarAlumno" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title">✏️ Editar Alumno</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formEditar">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" id="editNombre" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">DNI</label>
+                            <input type="text" class="form-control" id="editDni" disabled>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Permiso</label>
+                            <select class="form-select" id="editPermiso">
+                                <option value="B">Automóvil (B)</option>
+                                <option value="Agro">Maquinaria Agrícola</option>
+                                <option value="Moto">Moto</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="editEmail">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="alert('Datos actualizados')">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalVerAlumno" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">📂 Ficha del Alumno</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4 text-center border-end">
+                        <div class="avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;" id="viewAvatar">...</div>
+                        <h4 id="viewNombre">...</h4>
+                        <p class="text-muted">DNI: <span id="viewDni">...</span></p>
+                        <span class="badge bg-success fs-6 mb-3" id="viewPago">...</span>
+                        <div class="text-start mt-3 px-3">
+                            <p><i class="fas fa-envelope me-2"></i> <span id="viewEmail">...</span></p>
+                            <p><i class="fas fa-id-card me-2"></i> Licencia: <span id="viewPermiso">...</span></p>
+                        </div>
+                    </div>
+                    <div class="col-md-8 ps-4">
+                        <h5 class="mb-3 border-bottom pb-2">Estado Académico</h5>
+                        <div class="mb-4">
+                            <label class="fw-bold d-flex justify-content-between">
+                                <span>Progreso Teoría</span>
+                                <span id="viewTextoProgreso">0%</span>
+                            </label>
+                            <div class="progress mt-1" style="height: 10px;">
+                                <div class="progress-bar" id="viewBarraTeoria" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    
+    // -------------------------------------------------
+    // FUNCIÓN 1: BUSCADOR Y FILTRADO
+    // -------------------------------------------------
+    const inputBuscador = document.getElementById('buscador');
+    const selectPermiso = document.getElementById('filtroPermiso');
+    const filas = document.querySelectorAll('#tabla-alumnos tr');
+
+    function filtrarTabla() {
+        const textoBusqueda = inputBuscador.value.toLowerCase();
+        const permisoSeleccionado = selectPermiso.value.toLowerCase();
+
+        filas.forEach(fila => {
+            // Obtenemos el texto de las celdas (0=Nombre, 2=Permiso)
+            const textoNombre = fila.cells[0].innerText.toLowerCase();
+            const textoPermiso = fila.cells[2].innerText.toLowerCase();
+
+            // Comprobamos si coinciden ambos filtros
+            const coincideNombre = textoNombre.includes(textoBusqueda) || fila.innerText.toLowerCase().includes(textoBusqueda);
+            const coincidePermiso = permisoSeleccionado === "" || textoPermiso.includes(permisoSeleccionado);
+
+            // Mostramos u ocultamos la fila
+            if (coincideNombre && coincidePermiso) {
+                fila.style.display = '';
+            } else {
+                fila.style.display = 'none';
+            }
+        });
+    }
+
+    // Escuchamos cuando el usuario escribe o cambia el select
+    inputBuscador.addEventListener('keyup', filtrarTabla);
+    selectPermiso.addEventListener('change', filtrarTabla);
+
+
+    // -------------------------------------------------
+    // FUNCIÓN 2: CARGAR DATOS EN MODAL DE EDICIÓN
+    // Se llama al hacer clic en el botón "Lápiz"
+    // -------------------------------------------------
+    function cargarEditar(nombre, dni, email, permiso) {
+        // Asigna los valores recibidos a los inputs del formulario
+        document.getElementById('editNombre').value = nombre;
+        document.getElementById('editDni').value = dni;
+        document.getElementById('editEmail').value = email;
+        document.getElementById('editPermiso').value = permiso;
+    }
+
+    // -------------------------------------------------
+    // FUNCIÓN 3: CARGAR DATOS EN MODAL DE VER FICHA
+    // Se llama al hacer clic en el botón "Ojo"
+    // -------------------------------------------------
+    function cargarVer(nombre, dni, email, permiso, iniciales, pago, teoria) {
+        // Rellena los textos (span, h4, p)
+        document.getElementById('viewNombre').innerText = nombre;
+        document.getElementById('viewDni').innerText = dni;
+        document.getElementById('viewEmail').innerText = email;
+        document.getElementById('viewPermiso').innerText = permiso;
+        document.getElementById('viewAvatar').innerText = iniciales;
+        
+        // Configura la etiqueta de pago (Color Rojo o Verde)
+        const badgePago = document.getElementById('viewPago');
+        badgePago.innerText = pago;
+        if(pago === 'Pendiente') {
+            badgePago.className = 'badge bg-danger fs-6 mb-3';
+        } else {
+            badgePago.className = 'badge bg-success fs-6 mb-3';
+        }
+
+        // Configura la barra de progreso (Ancho y Color)
+        const barra = document.getElementById('viewBarraTeoria');
+        document.getElementById('viewTextoProgreso').innerText = teoria;
+        barra.style.width = teoria;
+        
+        if(parseInt(teoria) < 50) {
+            barra.className = 'progress-bar bg-warning'; // Amarillo si es bajo
+        } else {
+            barra.className = 'progress-bar bg-success'; // Verde si es alto
+        }
+    }
+</script>
+<script>
+    // Lógica para Cerrar Sesión
+    document.getElementById('btn-logout').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('usuario_rol');
+        localStorage.removeItem('usuario_nombre');
+        window.location.href = 'login.html';
+    });
+    
+    // (Opcional) Protección: Si no hay usuario logueado, mandar al login
+    if (!localStorage.getItem('usuario_rol')) {
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

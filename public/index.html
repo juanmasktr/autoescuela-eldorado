@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoescuela Eldorado - Panel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="d-flex flex-column p-3 sidebar" style="width: 280px;">
+        <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <span class="fs-4"><i class="fas fa-steering-wheel"></i> Eldorado</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item"><a href="#" class="nav-link active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="alumnos.html" class="nav-link"><i class="fas fa-users"></i> Alumnos</a></li>
+            <li><a href="flota.html" class="nav-link"><i class="fas fa-car"></i> Flota</a></li>
+            <li><a href="calendario.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendario</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-money-bill-wave"></i> Finanzas</a></li>
+	    <li class="mt-4 border-top pt-3">
+              <a href="#" id="btn-logout" class="nav-link text-danger">
+               <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+              </a>
+	    </li>
+        </ul>
+    </div>
+
+    <div class="container-fluid p-4" id="contenido-reporte">
+        
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+            <h1 class="h2">Panel de Control</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <button id="btn-exportar" type="button" class="btn btn-sm btn-outline-secondary">Exportar Reporte</button>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Alumnos Activos</h5>
+                        <p class="card-text display-6">324</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Ingresos Mes</h5>
+                        <p class="card-text display-6">$4.5M</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-white bg-warning mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Vehículos Disp.</h5>
+                        <p class="card-text display-6">8/10</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>🚜 Estado de la Flota</h3>
+        <p class="text-muted">Gestión de automóviles y maquinaria agrícola.</p>
+        
+        <div id="lista-vehiculos" class="row">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <p>Conectando con el sistema...</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Lógica para cargar y DIBUJAR las tarjetas bonitas
+    async function cargarVehiculos() {
+        try {
+            const response = await fetch('/api/vehiculos');
+            const vehiculos = await response.json();
+            
+            const contenedor = document.getElementById('lista-vehiculos');
+            contenedor.innerHTML = ''; 
+
+            vehiculos.forEach(v => {
+                // Lógica visual
+                let icono = v.tipo === 'Agricola' ? 'fa-tractor' : 'fa-car';
+                let colorBorde = v.tipo === 'Agricola' ? 'border-success' : 'border-primary';
+                let badgeEstado = v.estado === 'Disponible' ? 'bg-success' : 'bg-danger';
+                
+                // HTML de la tarjeta profesional
+                const cardHTML = `
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-vehicle ${colorBorde} h-100">
+                            <div class="card-body text-center">
+                                <div class="display-4 mb-3 text-secondary"><i class="fas ${icono}"></i></div>
+                                <h5 class="card-title">${v.marca} ${v.modelo}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">${v.matricula || 'Sin Patente'}</h6>
+                                <span class="badge ${badgeEstado}">${v.estado}</span>
+                                <p class="mt-3 text-start small"><i class="fas fa-info-circle"></i> Tipo: ${v.tipo}</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pb-3">
+                                <a href="calendario.html" class="btn btn-outline-primary w-100">Ver Agenda</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                contenedor.innerHTML += cardHTML;
+            });
+        } catch (error) {
+            console.error(error);
+            document.getElementById('lista-vehiculos').innerHTML = '<div class="alert alert-danger">Error de conexión</div>';
+        }
+    }
+    cargarVehiculos();
+</script>
+<script>
+    document.getElementById('btn-exportar').addEventListener('click', function() {
+        // 1. Seleccionamos qué queremos imprimir (solo el panel blanco)
+        const elementoParaImprimir = document.getElementById('contenido-reporte');
+
+        // 2. Configuramos las opciones del PDF
+        const opciones = {
+            margin:       10, // Margen en mm
+            filename:     'Reporte_Eldorado_' + new Date().toLocaleDateString() + '.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 }, // Mejor calidad
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'landscape' } // Hoja horizontal
+        };
+
+        // 3. Cambiamos el texto del botón para que el usuario sepa que está trabajando
+        const boton = this;
+        const textoOriginal = boton.innerHTML;
+        boton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generando...';
+        boton.disabled = true;
+
+        // 4. Generamos y descargamos
+        html2pdf().set(opciones).from(elementoParaImprimir).save().then(() => {
+            // Restauramos el botón cuando termine
+            boton.innerHTML = textoOriginal;
+            boton.disabled = false;
+        });
+    });
+</script>
+<script>
+    // Lógica para Cerrar Sesión
+    document.getElementById('btn-logout').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('usuario_rol');
+        localStorage.removeItem('usuario_nombre');
+        window.location.href = 'login.html';
+    });
+    
+    // (Opcional) Protección: Si no hay usuario logueado, mandar al login
+    if (!localStorage.getItem('usuario_rol')) {
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

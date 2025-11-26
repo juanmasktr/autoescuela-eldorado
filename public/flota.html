@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Flota - Autoescuela Eldorado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="d-flex flex-column p-3 sidebar" style="width: 280px;">
+        <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <span class="fs-4"><i class="fas fa-steering-wheel"></i> Eldorado</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="alumnos.html" class="nav-link"><i class="fas fa-users"></i> Alumnos</a></li>
+            <li><a href="flota.html" class="nav-link active"><i class="fas fa-car"></i> Flota</a></li>
+            <li><a href="calendario.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendario</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-money-bill-wave"></i> Finanzas</a></li>
+	    <li class="mt-4 border-top pt-3">
+    		<a href="#" id="btn-logout" class="nav-link text-danger">
+                  <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+	   </li>
+        </ul>
+    </div>
+
+    <div class="container-fluid p-4">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-0">🚜 Gestión de Flota</h2>
+                <p class="text-muted">Control de vehículos, maquinaria y mantenimiento.</p>
+            </div>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalNuevoVehiculo">
+                <i class="fas fa-plus"></i> Agregar Vehículo
+            </button>
+        </div>
+
+        <div class="btn-group mb-4" role="group">
+            <button type="button" class="btn btn-outline-secondary active" onclick="filtrarFlota('todos')">Todos</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="filtrarFlota('auto')">Automóviles</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="filtrarFlota('agricola')">Maquinaria Agrícola</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="filtrarFlota('taller')">En Taller 🔧</button>
+        </div>
+
+        <div class="row g-4" id="grid-vehiculos">
+            
+            <div class="col-md-4 filter-item tipo-auto">
+                <div class="card vehicle-card vehicle-auto h-100">
+                    <div class="card-body text-center">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="badge bg-success">Disponible</span>
+                            <div class="dropdown">
+                                <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Editar</a></li>
+                                    <li><a class="dropdown-item" href="#">Historial Mantenimiento</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#">Reportar Avería</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vehicle-icon"><i class="fas fa-car"></i></div>
+                        <h5 class="card-title">Fiat Cronos</h5>
+                        <p class="text-muted mb-2">Patente: <strong>AA 123 BB</strong></p>
+                        
+                        <hr>
+                        <div class="d-flex justify-content-around text-start small">
+                            <div>
+                                <i class="fas fa-gas-pump text-muted"></i> Nafta
+                            </div>
+                            <div class="badge badge-itv-ok">
+                                <i class="fas fa-check-circle"></i> ITV al día
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <a href="calendario.html" class="btn btn-outline-primary w-100">Ver Agenda</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 filter-item tipo-agricola">
+                <div class="card vehicle-card vehicle-agricola h-100">
+                    <div class="card-body text-center">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="badge bg-success">Disponible</span>
+                            <div class="dropdown">
+                                <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown"><i class="fas fa-ellipsis-v"></i></button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Editar</a></li>
+                                    <li><a class="dropdown-item" href="#">Historial Mantenimiento</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#">Reportar Avería</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="vehicle-icon"><i class="fas fa-tractor"></i></div>
+                        <h5 class="card-title">John Deere 5E</h5>
+                        <p class="text-muted mb-2">ID: <strong>AGRO-01</strong></p>
+                        
+                        <hr>
+                        <div class="d-flex justify-content-around text-start small">
+                            <div>
+                                <i class="fas fa-cogs text-muted"></i> Diesel
+                            </div>
+                            <div class="badge badge-itv-warn">
+                                <i class="fas fa-exclamation-triangle"></i> Revisión en 15 días
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <a href="calendario.html" class="btn btn-outline-success w-100">Ver Agenda</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 filter-item tipo-auto tipo-taller">
+                <div class="card vehicle-card h-100 border-danger" style="border: 1px solid #dc3545;">
+                    <div class="card-body text-center opacity-75">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <span class="badge bg-danger">En Taller</span>
+                            <i class="fas fa-tools text-danger"></i>
+                        </div>
+                        <div class="vehicle-icon text-danger"><i class="fas fa-car-crash"></i></div>
+                        <h5 class="card-title">Chevrolet Onix</h5>
+                        <p class="text-muted mb-2">Patente: <strong>AD 456 CC</strong></p>
+                        <hr>
+                        <p class="small text-danger fw-bold">Motivo: Cambio de embrague</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-3">
+                        <button class="btn btn-outline-secondary w-100" disabled>No Disponible</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="modalNuevoVehiculo" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Nuevo Vehículo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Marca</label>
+                            <input type="text" class="form-control" placeholder="Ej: Fiat">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Modelo</label>
+                            <input type="text" class="form-control" placeholder="Ej: Cronos">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Patente / ID Interno</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Vehículo</label>
+                        <select class="form-select">
+                            <option value="auto">Automóvil (Clase B)</option>
+                            <option value="moto">Motocicleta</option>
+                            <option value="agricola">Maquinaria Agrícola</option>
+                            <option value="camioneta">Camioneta / Utilitario</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Vencimiento ITV / Seguro</label>
+                        <input type="date" class="form-control">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="alert('¡Vehículo añadido a la flota!')">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function filtrarFlota(filtro) {
+        // Actualizar botones activos
+        document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        const items = document.querySelectorAll('.filter-item');
+
+        items.forEach(item => {
+            if (filtro === 'todos') {
+                item.style.display = 'block';
+            } else if (item.classList.contains('tipo-' + filtro)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+</script>
+<script>
+    // Lógica para Cerrar Sesión
+    document.getElementById('btn-logout').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('usuario_rol');
+        localStorage.removeItem('usuario_nombre');
+        window.location.href = 'login.html';
+    });
+    
+    // (Opcional) Protección: Si no hay usuario logueado, mandar al login
+    if (!localStorage.getItem('usuario_rol')) {
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>
